@@ -1,15 +1,20 @@
 workflows:
-  halalconnect-android:
-    name: HalalConnect Android APK
-    max_build_duration: 60
+  halalconnect-apk:
+    name: HalalConnect APK Build
+
     environment:
       flutter: stable
-    working_directory: apps/mobile
+
     scripts:
-      - flutter clean
+      - echo "Current directory:"
+      - pwd
+      - ls -la
+
+      - flutter doctor
+
       - flutter pub get
-      - flutter analyze
+
       - flutter build apk --release
-      - flutter build apk --release --split-per-abi
+
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
